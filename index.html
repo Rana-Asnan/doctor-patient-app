@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor–Patient Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Doctor–Patient Management</h1>
+      <div class="header-actions">
+        <button id="logoutBtn" class="btn btn-outline btn-sm hidden">Logout</button>
+      </div>
+    </header>
+
+    <!-- Login & Registration Page -->
+    <main id="loginPage" class="page">
+      <section class="card card-centered card-narrow">
+        <div class="auth-tabs">
+          <button id="loginTabBtn" class="auth-tab auth-tab-active" type="button">
+            Login
+          </button>
+          <button id="registerTabBtn" class="auth-tab" type="button">
+            Register
+          </button>
+        </div>
+
+        <!-- Login section -->
+        <section id="loginSection">
+          <h2>Doctor Login</h2>
+          <form id="loginForm" class="form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="doctor@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+          </form>
+          <p id="loginError" class="text-error hidden"></p>
+        </section>
+
+        <!-- Registration section -->
+        <section id="registerSection" class="hidden">
+          <h2>Doctor Registration</h2>
+          <form id="registerForm" class="form">
+            <div class="form-group">
+              <label for="regName">Full name</label>
+              <input type="text" id="regName" name="name" required placeholder="Dr. John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" name="email" required placeholder="doctor@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" name="password" required placeholder="Create password" />
+            </div>
+            <div class="form-group">
+              <label for="regConfirmPassword">Confirm password</label>
+              <input
+                type="password"
+                id="regConfirmPassword"
+                name="confirm_password"
+                required
+                placeholder="Re-enter password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+          </form>
+          <p id="registerError" class="text-error hidden"></p>
+          <p id="registerSuccess" class="text-muted hidden"></p>
+        </section>
+      </section>
+    </main>
+
+    <!-- Dashboard Page -->
+    <main id="dashboardPage" class="page hidden">
+      <section class="toolbar card">
+        <div class="toolbar-main">
+          <div>
+            <h2>Doctor Dashboard</h2>
+            <p class="subtitle">Manage patients, search and filter by disease.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="form-group-inline">
+              <label for="searchInput">Search by name</label>
+              <input type="text" id="searchInput" placeholder="Type patient name..." />
+            </div>
+            <div class="form-group-inline">
+              <label for="diseaseFilter">Filter by disease</label>
+              <select id="diseaseFilter">
+                <option value="">All diseases</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout-two-columns">
+        <!-- Patient Form -->
+        <section class="card">
+          <div class="card-header-row">
+            <h3 id="patientFormTitle">Add New Patient</h3>
+            <button id="resetFormBtn" class="btn btn-text btn-sm hidden" type="button">Clear form</button>
+          </div>
+          <form id="patientForm" class="form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="patientId">ID</label>
+                <input type="text" id="patientId" name="id" required placeholder="Unique patient ID" />
+              </div>
+              <div class="form-group">
+                <label for="patientName">Name</label>
+                <input type="text" id="patientName" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="patientAge">Age</label>
+                <input type="number" id="patientAge" name="age" required min="0" />
+              </div>
+              <div class="form-group">
+                <label for="patientDisease">Type of disease</label>
+                <input type="text" id="patientDisease" name="disease" required placeholder="e.g. Diabetes" />
+              </div>
+              <div class="form-group">
+                <label for="patientHeight">Height (cm)</label>
+                <input type="number" id="patientHeight" name="height" min="0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="patientWeight">Weight (kg)</label>
+                <input type="number" id="patientWeight" name="weight" min="0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="patientCity">City</label>
+                <input type="text" id="patientCity" name="city" />
+              </div>
+              <div class="form-group">
+                <label for="patientContact">Contact number</label>
+                <input type="tel" id="patientContact" name="contact_number" placeholder="+91-XXXXXXXXXX" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="savePatientBtn" class="btn btn-primary">Save Patient</button>
+            </div>
+            <p id="patientFormMessage" class="text-muted"></p>
+          </form>
+        </section>
+
+        <!-- Patient List -->
+        <section class="card">
+          <div class="card-header-row">
+            <h3>Patients</h3>
+            <span id="patientCount" class="badge">0</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="table" id="patientsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Disease</th>
+                  <th>City</th>
+                  <th>Contact</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody">
+                <!-- Filled dynamically -->
+              </tbody>
+            </table>
+            <p id="patientsEmptyState" class="text-muted">No patients found. Add a new patient to get started.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Frontend-only demo. Backend expected at <code>http://127.0.0.1:8000</code>.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
